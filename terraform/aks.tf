@@ -1,8 +1,8 @@
 resource "azurerm_kubernetes_cluster" "this" {
-  name                = "aks-langfuse-platform"
+  name                = "aks-nemo-platform"
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
-  dns_prefix          = "langfuse-platform"
+  dns_prefix          = "nemo-platform"
 
   kubernetes_version = null
 
