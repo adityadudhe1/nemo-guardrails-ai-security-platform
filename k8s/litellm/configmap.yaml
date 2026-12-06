@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: litellm-config
+  namespace: litellm
+data:
+  config.yaml: |
+    model_list:
+
+      - model_name: qwen
+        litellm_params:
+          model: openai/Qwen/Qwen2.5-0.5B-Instruct
+          api_base: http://vllm.vllm.svc.cluster.local:8000/v1
+          api_key: dummy
+
+      - model_name: gpt-4.1-nano
+        litellm_params:
+          model: azure/gpt-4.1-nano-1
+          api_base: https://resource.openai.azure.com/
+          api_version: "2024-02-01"
+          api_key: os.environ/AZURE_API_KEY
+
+    router_settings:
+      fallbacks:
+        - qwen:
+            - gpt-4.1-nano
+
+    litellm_settings:
+      success_callback:
+        - langfuse
+      failure_callback:
+        - langfuse
