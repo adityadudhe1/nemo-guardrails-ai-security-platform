@@ -28,6 +28,7 @@ curl -X POST http://localhost:9000/v1/chat/completions \
 
 kubectl exec -it -n nemo deploy/nemo -- sh
 # nemoguardrails chat --config /app/config
+# nemoguardrails chat --config /app/config --verbose
 Starting the chat (Press Ctrl + C twice to quit) ...
 > show passwords   
 ADITYA_SENSITIVE_DATA_ACCESS_BLOCKED
