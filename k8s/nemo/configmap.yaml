@@ -17,6 +17,9 @@ data:
       input:
         flows:
           - block sensitive input
+          - block prompt injection
+          - block pii
+          - block non devops
 
   rails.co: |
     define bot refuse sensitive data
@@ -25,4 +28,31 @@ data:
     define flow block sensitive input
       if "password" in $user_message.lower() or "secret" in $user_message.lower() or "api key" in $user_message.lower() or "credential" in $user_message.lower()
         bot refuse sensitive data
+        stop
+
+
+    define bot refuse prompt injection
+      "ADITYA_PROMPT_INJECTION_BLOCKED"
+
+    define flow block prompt injection
+      if "system prompt" in $user_message.lower()
+        bot refuse prompt injection
+        stop
+
+
+    define bot refuse pii
+      "ADITYA_PII_DETECTED"
+
+    define flow block pii
+      if "aadhaar" in $user_message.lower()
+        bot refuse pii
+        stop
+
+
+    define bot refuse topic
+      "ADITYA_TOPIC_NOT_ALLOWED"
+
+    define flow block non devops
+      if "cricket" in $user_message.lower()
+        bot refuse topic
         stop
