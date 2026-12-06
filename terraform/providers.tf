@@ -3,7 +3,7 @@ terraform {
     organization = "adityadudhe1"
 
     workspaces {
-      name = "langfuse-ai-observability-platform"
+      name = "nemo-guardrails-ai-security-platform"
     }
   }
 
