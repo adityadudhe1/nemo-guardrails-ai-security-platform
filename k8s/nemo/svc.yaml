@@ -3,10 +3,12 @@ kind: Service
 metadata:
   name: nemo
   namespace: nemo
+  labels:
+    app: nemo
 spec:
   selector:
     app: nemo
   ports:
-  - port: 9000
-    targetPort: 9000
+  - port: 6000
+    targetPort: 8000
     protocol: TCP
