@@ -5,7 +5,7 @@ variable "location" {
 
 variable "resource_group_name" {
   type    = string
-  default = "rg-langfuse-inference-platform"
+  default = "rg-nemo-inference-platform"
 }
 
 variable "openai_account_name" {
@@ -15,12 +15,12 @@ variable "openai_account_name" {
 
 variable "vnet_name" {
   type    = string
-  default = "vnet-langfuse"
+  default = "vnet-nemo"
 }
 
 variable "subnet_name" {
   type    = string
-  default = "snet-langfuse"
+  default = "snet-nemo"
 }
 
 variable "vnet_address_space" {
