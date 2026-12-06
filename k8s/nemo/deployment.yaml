@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nemo
+  namespace: nemo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nemo
+  template:
+    metadata:
+      labels:
+        app: nemo
+    spec:
+      containers:
+      - name: nemo
+        image: python:3.11-slim
+
+        command:
+        - /bin/sh
+        - -c
+
+        args:
+        - |
+          pip install --no-cache-dir nemoguardrails openai &&
+          python -m nemoguardrails.server \
+            --config /app/config
+
+        ports:
+        - containerPort: 8000
+
+        env:
+        - name: AZURE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: nemo-secret
+              key: AZURE_API_KEY
+
+        - name: LANGFUSE_PUBLIC_KEY
+          valueFrom:
+            secretKeyRef:
+              name: nemo-secret
+              key: LANGFUSE_PUBLIC_KEY
+
+        - name: LANGFUSE_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: nemo-secret
+              key: LANGFUSE_SECRET_KEY
+
+        volumeMounts:
+        - name: nemo-config
+          mountPath: /app/config
+
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "512Mi"
+          limits:
+            cpu: "1000m"
+            memory: "2Gi"
+
+      volumes:
+      - name: nemo-config
+        configMap:
+          name: nemo-config
